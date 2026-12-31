@@ -84,17 +84,30 @@ out(evidence,cause,gaps)
 
 Codex公式ガイドの [スキルの配置](https://developers.openai.com/codex/skills/) と [AGENTS.mdの読み込み順](https://developers.openai.com/codex/guides/agents-md/) も参照できます。
 
+## 実際のLLMで圧縮前後を比較する
+
+[評価ガイド](EVALUATION.md) の手順で、Codexに同じ課題を散文版とDSL版で解かせます。リモートのない一時リポジトリを毎回作成し、ファイル、Git履歴、回答の変化を採点します。
+
+```sh
+python3 tools/evaluate.py                      # 実行計画のみ
+python3 tools/evaluate.py --run --case diagnose # 1課題を両方式で実行
+python3 tools/evaluate.py --run                 # 全7課題、14回のモデル呼び出し
+```
+
+`--run` はCodexの利用枠を消費します。結果は `eval-results/` のMarkdownとJSONに保存します。実際の圧縮前の原稿を使うには `--baseline` で保存済みのテンプレートを指定します。
+
 ## 検証と計測
 
 ```sh
 python3 tools/check_dsl.py
 python3 tools/test_new.py
+python3 tools/test_evaluate.py
 uv run --no-project --with tiktoken python tools/measure.py
 ```
 
 `check_dsl.py` は括弧や引数などの構文を確認します。未知の命令や意味の取り違えは検出しません。
 
-計測だけに `tiktoken` を使います。比較対象は [計測スクリプト](tools/measure.py) の `PLAIN` に記載した英語の散文です。どちらも同じYAMLヘッダーを使います。散文版では読み取り専用の指示を個別スキルに、DSL版では共通指示に含めています。スキル追加や仕様変更時には比較用の文章も更新してください。
+計測だけに `tiktoken` を使います。比較対象は [比較用の原稿](tools/prompts.py) の `PLAIN` に記載した英語の散文です。どちらも同じYAMLヘッダーを使います。散文版では読み取り専用の指示を個別スキルに、DSL版では共通指示に含めています。スキル追加や仕様変更時には比較用の文章も更新してください。
 
 | 計測範囲（o200k_base） | 散文 | DSL |
 | --- | ---: | ---: |
@@ -105,4 +118,4 @@ uv run --no-project --with tiktoken python tools/measure.py
 | 共通部分とレビュー本文 | 204 | 200 |
 | 共通部分とコミット本文 | 258 | 246 |
 
-共通部分は各方式の `AGENTS.md` と全5件のYAMLヘッダーです。全ファイルで散文比11.4%減です。UI用メタデータ、Codex側の整形、会話やツール出力は含みません。実際のセッションでの課金量や応答品質は測っていません。
+共通部分は各方式の `AGENTS.md` と全5件のYAMLヘッダーです。全ファイルで散文比11.4%減です。UI用メタデータ、Codex側の整形、会話やツール出力は含みません。実際のセッションでの課金量や応答品質は、この表からは分かりません。
