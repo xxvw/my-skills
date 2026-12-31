@@ -1,0 +1,3 @@
+interface:
+  display_name: "スキル圧縮"
+  short_description: "スキルの分岐や制約を保ちながら短縮命令に変換し、トークン数を比較する"

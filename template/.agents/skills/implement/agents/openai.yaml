@@ -1,0 +1,3 @@
+interface:
+  display_name: "実装"
+  short_description: "新機能や仕様変更を既存の設計に合わせて実装し、境界条件も検証する"

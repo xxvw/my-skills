@@ -1,0 +1,3 @@
+interface:
+  display_name: "ブレスト"
+  short_description: "複数案を同じ軸で比較し、推し案と次に決めることを示す"

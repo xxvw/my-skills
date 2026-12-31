@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Create an independent project from the adjacent template."""
+import argparse
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+
+
+TEMPLATE = Path(__file__).resolve().parent / "template"
+
+
+def create(target):
+    if target.is_symlink() or target.exists():
+        raise FileExistsError(f"作成先は既に存在します: {target}")
+    target = target.resolve()
+    if any(p.exists() and p.samefile(TEMPLATE) for p in target.parents):
+        raise ValueError("template 内には作成できません")
+    if not (TEMPLATE / "AGENTS.md").is_file():
+        raise ValueError("template/AGENTS.md がありません")
+    # Avoid inheriting the caller's repository, index or Git object store.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    target.mkdir(parents=True)
+    try:
+        shutil.copytree(
+            TEMPLATE, target, dirs_exist_ok=True, symlinks=True,
+            ignore=shutil.ignore_patterns(".git", ".DS_Store", "__pycache__"),
+        )
+        subprocess.run(["git", "init", "--quiet"], cwd=target, env=env, check=True)
+    except BaseException:
+        shutil.rmtree(target)
+        raise
+    return target
+
+
+def main():
+    parser = argparse.ArgumentParser(description="テンプレートを複製し、Gitを初期化します（コミットなし）")
+    parser.add_argument("path", type=Path, help="新しく作るディレクトリ")
+    args = parser.parse_args()
+    try:
+        project = create(args.path.expanduser())
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(f"作成失敗: {error}")
+    print(f"作成完了\ncd {shlex.quote(str(project))}\ncodex")
+
+
+if __name__ == "__main__":
+    main()

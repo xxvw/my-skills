@@ -1,0 +1,3 @@
+interface:
+  display_name: "コードレビュー"
+  short_description: "差分が生む不具合を発生条件と影響から評価し、重要度順に報告する"

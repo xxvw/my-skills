@@ -1,0 +1,3 @@
+interface:
+  display_name: "不具合修正"
+  short_description: "再現手順と根拠から原因を絞り、修正時には再発防止を検証する"
