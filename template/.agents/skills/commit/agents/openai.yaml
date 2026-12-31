@@ -1,0 +1,3 @@
+interface:
+  display_name: "英語で小さくコミット"
+  short_description: "変更を独立して戻せる最小単位に分けて、英語でコミットする"

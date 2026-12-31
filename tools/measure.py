@@ -15,6 +15,11 @@ For brainstorming alone, stay read-only and ask one decisive follow-up question.
 Make the smallest compatible change. Test the acceptance criteria and a boundary case.
 Report the behavior, verification results and remaining gaps.
 """,
+    "commit": """Inspect Git status, staged and unstaged changes and untracked files. Preserve unrelated staged and working changes.
+Split the requested scope into the smallest independently revertible commits, one intent each. Keep builds green and put dependencies first.
+Use English imperative subjects and optional English bodies. Only when asked to commit, stage each unit's hunks alone, verify the staged diff, check and commit.
+Follow AGENTS.md after each commit to push. Report subjects, any commit hashes and remaining changes.
+""",
     "debug": """Compare expected and actual behavior. Minimize the reproduction, isolate the first divergence and test the suspected cause.
 If you can't reproduce it, trace the evidence and flag uncertainty.
 If asked to fix it, get a failing regression check, fix the cause, rerun and check adjacent cases.
